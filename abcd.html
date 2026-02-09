@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilac Template | Therapy for Adults</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f9f6f1;
+            --primary-green: #2d3e2d;
+            --text-color: #2d3e2d;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(249, 246, 241, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            width: 30px;
+            height: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 1px;
+            width: 100%;
+            background-color: var(--primary-green);
+        }
+
+        /* --- Hero Section --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 120px 10% 60px;
+            text-align: center;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 3/4;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .arched-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Creating the specific arch shape from the screenshot */
+            border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        p.sub-headline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Button Component --- */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            border: 1px solid var(--primary-green);
+            background: transparent;
+            color: var(--primary-green);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .cta-button span {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover span {
+            transform: translateX(5px);
+        }
+
+        /* --- Additional Feature: Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 62, 45, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- Utility Classes for JS --- */
+        .reveal {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .image-container { max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="menu-icon">
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo">Lilac Template</div>
+        <div style="width: 30px;"></div> </header>
+
+    <main>
+        <div class="image-container" id="heroImage">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800" alt="Person holding lilacs" class="arched-image">
+        </div>
+
+        <section class="hero-content" id="heroText">
+            <h1>Live your life<br>in full bloom</h1>
+            <p class="sub-headline">Therapy for Adults in Minneapolis, MN.</p>
+            
+            <button class="cta-button" id="openModal">
+                Connect with me <span>&rarr;</span>
+            </button>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 1rem;">Let's Begin.</h2>
+            <p style="margin-bottom: 2rem;">Fill out the form below and I'll get back to you within 24 hours.</p>
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; background:transparent;">
+                <input type="email" placeholder="Your Email" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; background:transparent;">
+                <button type="submit" class="cta-button" style="width:100%; background:var(--primary-green); color:white;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Senior Dev Tip: Wait for DOM to be fully ready
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Reveal Animations on Load
+            const heroImage = document.getElementById('heroImage');
+            const heroText = document.getElementById('heroText');
+
+            setTimeout(() => {
+                heroImage.classList.add('reveal');
+            }, 300);
+
+            setTimeout(() => {
+                heroText.classList.add('reveal');
+            }, 700);
+
+            // 2. Modal Logic (The 'Additional Feature')
+            const modal = document.getElementById('modal');
+            const openBtn = document.getElementById('openModal');
+            const closeBtn = document.getElementById('closeModal');
+
+            openBtn.onclick = () => {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent scroll
+            };
+
+            closeBtn.onclick = () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            };
+
+            // Close modal on outside click
+            window.onclick = (event) => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            };
+
+            // 3. Form Handling
+            document.getElementById('contactForm').onsubmit = (e) => {
+                e.preventDefault();
+                alert("Thank you! Your message has been sent. (This is a demo)");
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            };
+        });
+    </script>
+</body>
+</html>
